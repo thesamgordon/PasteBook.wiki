@@ -1,4 +1,4 @@
-# Upload File - `/upload`
+# Upload File - `/upload` - `POST`
 Used to upload a paste to PasteBook.
 ## Headers
 | Identifier | Type | Required | Default Value | Description | 
