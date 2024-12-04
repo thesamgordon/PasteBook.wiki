@@ -1,8 +1,5 @@
-# Upload File
-**Endpoint** - `/upload`
-
-**Method** - `POST`
-
+# Upload File - `/upload`
+Used to upload a paste to PasteBook.
 ## Headers
 | Identifier | Type | Required | Default Value | Description | 
 |------------|------|----------| --------------|-------------|
