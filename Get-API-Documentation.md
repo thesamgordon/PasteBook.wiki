@@ -1,4 +1,4 @@
-# `/{id}/content` – `GET`  
+# `/get/{id}/content` – `GET`  
 Retrieve the content of a paste by its ID.
 
 ## Query Parameters
@@ -16,7 +16,7 @@ Retrieve the content of a paste by its ID.
 
 ---
 
-# `/{id}/metadata` – `GET`  
+# `/get/{id}/metadata` – `GET`  
 Retrieve metadata about a paste, including creator info and paste settings.
 
 ## Errors  
