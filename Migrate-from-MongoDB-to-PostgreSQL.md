@@ -21,7 +21,7 @@ Add the following service:
       retries: 5
 ```
 
-Also, update the `volumes` section to include:
+Also, update the `volumes` section to include `postgres-data`:
 
 ```yaml
 volumes:
