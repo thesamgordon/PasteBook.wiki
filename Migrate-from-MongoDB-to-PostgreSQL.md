@@ -56,7 +56,11 @@ docker compose up --attach migration
 
 Watch for console output. If everything completes successfully, you should see a "Migration completed" message.
 
-You're done! You can now delete the Minio image, MongoDB image, and the migration image. 
+> [!WARNING]
+> Ensure all your pastes are present before continuing. The following step removes the old MongoDB data.
+
+
+You can now delete the Minio image, MongoDB image, and the migration image, as well as their attached volumes.
 
 Once deleted, to bring PasteBook back online, run the following:
 ```bash
