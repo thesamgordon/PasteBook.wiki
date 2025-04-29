@@ -7,6 +7,8 @@ First, you'll need to add PostgreSQL as a container in `docker-compose.yml`:
       - postgres-data:/var/lib/postgresql/data
     environment:
       - POSTGRES_DB=pastebook
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
     networks:
       - pastebook-network
     restart: always
@@ -33,7 +35,7 @@ Next, you'll need to add the migration service:
     container_name: pastebook-migration
     environment:
       MONGO_URI: mongodb://mongo:27017/pastebook
-      POSTGRES_URI: postgres://pastebook:pastebook@postgres:5432/pastebook
+      POSTGRES_URI: postgres://postgres:postgres@postgres:5432/pastebook
       S3_ACCESS_KEY_ID: minioadmin
       S3_SECRET_ACCESS_KEY: minioadmin
       S3_ENDPOINT: http://minio:9000
@@ -55,7 +57,7 @@ Finally, update the backend to use our new database:
     container_name: pastebook-backend
     restart: always
     environment:
-      - POSTGRES_URI=postgres://pastebook:pastebook@postgres:5432/pastebook
+      - POSTGRES_URI=postgres://postgres:postgres@postgres:5432/pastebook
     depends_on:
       postgres:
         condition: service_healthy
