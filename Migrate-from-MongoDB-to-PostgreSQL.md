@@ -48,6 +48,21 @@ Next, you'll need to add the migration service:
     command: ["python", "migrate.py"]
 ```
 
+Finally, update the backend to use our new database:
+```yml
+  backend:
+    image: ghcr.io/loudbooks/pastebook-backend:latest
+    container_name: pastebook-backend
+    restart: always
+    environment:
+      - POSTGRES_URI=postgres://pastebook:pastebook@postgres:5432/pastebook
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - pastebook-network
+```
+
 Now we can initiate the migration.
 Run the following:
 ```bash
