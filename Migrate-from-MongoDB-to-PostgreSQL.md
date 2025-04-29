@@ -1,6 +1,8 @@
-First, you'll need to add PostgreSQL as a container in `docker-compose.yml`:
+## 🐘 Add PostgreSQL to `docker-compose.yml`
 
-```yml
+Add the following service:
+
+```yaml
   postgres:
     image: postgres:latest
     volumes:
@@ -14,22 +16,27 @@ First, you'll need to add PostgreSQL as a container in `docker-compose.yml`:
     restart: always
     healthcheck:
       test: ["CMD", "pg_isready", "-U", "postgres"]
-      interval: 10s
-      timeout: 5s
+      interval: 2s
+      timeout: 2s
       retries: 5
 ```
 
-As well as add a volume:
+Also, update the `volumes` section to include:
 
-```yml
+```yaml
 volumes:
   minio-data:
   mongodb-data:
   postgres-data:
 ```
 
-Next, you'll need to add the migration service:
-```yml
+---
+
+## ⚙️ Add Migration Service
+
+Include the following migration service to handle data transfer:
+
+```yaml
   migration:
     image: ghcr.io/loudbooks/pastebook-migration
     container_name: pastebook-migration
@@ -50,8 +57,13 @@ Next, you'll need to add the migration service:
     command: ["python", "migrate.py"]
 ```
 
-Finally, update the backend to use our new database:
-```yml
+---
+
+## 🔧 Update Backend Configuration
+
+Modify the `backend` service to use PostgreSQL:
+
+```yaml
   backend:
     image: ghcr.io/loudbooks/pastebook-backend:latest
     container_name: pastebook-backend
@@ -65,21 +77,41 @@ Finally, update the backend to use our new database:
       - pastebook-network
 ```
 
-Now we can initiate the migration.
-Run the following:
+---
+
+## 🚀 Run the Migration
+
+Start the migration process and attach to its logs:
+
 ```bash
 docker compose up --attach migration
 ```
 
-Watch for console output. If everything completes successfully, you should see a "Migration completed" message.
+✅ **Watch the console output.**  
+Look for the message:  
+**`Migration completed`**
 
 > [!WARNING]
-> Ensure all your pastes are present before continuing. The following step removes the old MongoDB data.
+> Ensure all pastes have been successfully migrated **before proceeding.**  
+> The next step will remove **all MongoDB and Minio data.**
 
+---
 
-You can now delete the Minio image, MongoDB image, and the migration image, as well as their attached volumes.
+## 🧹 Cleanup
 
-Once deleted, to bring PasteBook back online, run the following:
+Once confirmed, you can remove the following:
+
+- MinIO image
+- MongoDB image
+- Migration image
+- Their attached volumes (`minio-data`, `mongodb-data`)
+
+---
+
+## 🟢 Restart PasteBook
+
+To bring the app back online without orphaned containers:
+
 ```bash
 docker compose up -d --remove-orphans
 ```
