@@ -29,7 +29,7 @@ volumes:
 Next, you'll need to add the migration service:
 ```yml
   migration:
-    image: pastebook-migration
+    image: ghcr.io/loudbooks/pastebook-migration
     container_name: pastebook-migration
     environment:
       MONGO_URI: mongodb://mongo:27017/pastebook
