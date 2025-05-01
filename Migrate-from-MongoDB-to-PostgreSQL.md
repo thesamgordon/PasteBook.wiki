@@ -110,7 +110,7 @@ Once confirmed, you can remove the following:
 
 ## 🟢 Restart PasteBook
 
-To bring the app back online without orphaned containers:
+To bring PasteBook back online without orphaned containers:
 
 ```bash
 docker compose up -d --remove-orphans
